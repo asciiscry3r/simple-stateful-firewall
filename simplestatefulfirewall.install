@@ -17,6 +17,7 @@ post_install() {
 		systemctl stop ip6tables
 		systemctl disable ip6tables
 	else
+		bash /usr/bin/set_sysctl_settings.sh
 		systemctl enable simplestatefulfirewall.timer
 		systemctl start simplestatefulfirewall.timer
 
@@ -50,6 +51,7 @@ post_upgrade() {
 		systemctl stop simplestatefulfirewall.timer
 		systemctl disable simplestatefulfirewall.timer
 	else
+		bash /usr/bin/set_sysctl_settings.sh
 		systemctl enable simplestatefulfirewall.timer
 		systemctl start simplestatefulfirewall.timer
 		echo "

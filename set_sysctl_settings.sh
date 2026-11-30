@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 
+# script must be executed as post_install and post_upgrade action
+
 total_mem=$(free -m | awk '/^Mem:/{print $2}')
 result=$((((total_mem / 1000) * (1024 ** 3)) / 2))
 

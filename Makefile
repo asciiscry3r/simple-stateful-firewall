@@ -12,6 +12,7 @@ install:
 	install -Dm0640 remain_after_exit.conf ${DESTDIR}${confdir}systemd/system/NetworkManager-dispatcher.service.d/remain_after_exit.conf
 	install -Dm0750 30-restart-firewall.sh ${DESTDIR}${confdir}NetworkManager/dispatcher.d/30-restart-firewall.sh
 	install -Dm0640 sysctl.conf ${DESTDIR}${confdir}sysctl.d/99-sysctl.conf
+	install -Dm0750 set_sysctl_settings.sh ${DESTDIR}${bindir}set_sysctl_settings.sh
 	install -Dm0750 simplestatefulfirewall.sh ${DESTDIR}${bindir}simplestatefulfirewall.sh
 
 .PHONY: uninstall
@@ -19,6 +20,7 @@ uninstall:
 	rm -f ${DESTDIR}${libdir}systemd/system/simplestatefulfirewall.service
 	rm -f ${DESTDIR}${libdir}systemd/system/simplestatefulfirewall.timer
 	rm -f ${DESTDIR}${bindir}simplestatefulfirewall.sh
+        rm -f ${DESTDIR}${bindir}set_sysctl_settings.sh
 	rm -f ${DESTDIR}${confdir}systemd/system/NetworkManager-dispatcher.service.d/remain_after_exit.conf
 	rm -f ${DESTDIR}${confdir}NetworkManager/dispatcher.d/30-restart-firewall.sh
 	rm -f ${DESTDIR}${confdir}sysctl.d/99-sysctl.conf

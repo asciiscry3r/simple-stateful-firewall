@@ -10,6 +10,7 @@
 function install_settingstosysctl {
 
 	if [ -f /etc/sysctl.d/99-sysctl.conf ]; then
+		bash /usr/bin/set_sysctl_settings.sh
 		sysctl -p /etc/sysctl.d/99-sysctl.conf
 	fi
 
@@ -386,6 +387,7 @@ elif [[ $release == 'raspbian' ]]; then
 		systemctl restart opensnitch
 		echo "simplestatefulfirewall: Restarted opensnitch for recreating his iptables rules" | tee /dev/kmsg
 	fi
+
 elif [[ $release == 'ubuntu' ]]; then
 
 	iptables-save >/etc/iptables/rules.v4
