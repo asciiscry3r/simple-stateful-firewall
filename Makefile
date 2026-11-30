@@ -20,7 +20,7 @@ uninstall:
 	rm -f ${DESTDIR}${libdir}systemd/system/simplestatefulfirewall.service
 	rm -f ${DESTDIR}${libdir}systemd/system/simplestatefulfirewall.timer
 	rm -f ${DESTDIR}${bindir}simplestatefulfirewall.sh
-        rm -f ${DESTDIR}${bindir}set_sysctl_settings.sh
+	rm -f ${DESTDIR}${bindir}set_sysctl_settings.sh
 	rm -f ${DESTDIR}${confdir}systemd/system/NetworkManager-dispatcher.service.d/remain_after_exit.conf
 	rm -f ${DESTDIR}${confdir}NetworkManager/dispatcher.d/30-restart-firewall.sh
 	rm -f ${DESTDIR}${confdir}sysctl.d/99-sysctl.conf
