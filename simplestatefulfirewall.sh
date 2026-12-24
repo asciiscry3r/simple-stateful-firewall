@@ -46,7 +46,7 @@ if ps -acx | grep -q "[s]shd-session"; then
 	exit 1
 fi
 
-if s -acx | grep -q "[s]shd"; then
+if ps -acx | grep -q "[s]shd"; then
 	exit 1
 fi
 
